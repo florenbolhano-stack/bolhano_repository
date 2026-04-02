@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ active_profile.name }} | Portfolio</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">{{ active_profile.name|slice:":6" }}</div>
+        <div class="right-side">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    <div class="header-icons">🔍</div>
+</header>
+
+<script>
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 80) {          // change after ~80px scroll
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+</script>
+
+<section id="home" class="container"> 
+    <div class="content">
+        <h1>{{ active_profile.name }}</h1>
+        <p>{{ active_profile.tagline }}</p>
+    </div>
+
+    <img src="{{ active_profile.profile_picture.url }}" alt="Profile Photo">
+</section>
+
+<section id="about" class="about-section">
+  <div class="about-content">
+    <h2>About Me</h2>
+    {{ about_content.content }}
+  </div>
+
+  <!-- Optional decorative accent circles (like in the hero image) -->
+  <div class="decor-circle circle-1"></div>
+  <div class="decor-circle circle-2"></div>
+  <div class="decor-circle circle-3"></div>
+</section>
+
+<section id="skills" class="skills-section">
+  <div class="content-wrapper">
+    <div class="skills-header">
+      <p class="skills-eyebrow">Expertise</p>
+      <h2 class="skills-title">My <em>Skills</em></h2>
+      <div class="skills-divider"></div>
+    </div>
+    <div class="skills-grid">
+      {% for skill in skills %}
+      <div class="skill-card">
+        <div class="skill-top">
+          <div class="skill-left">
+            <div class="skill-icon-wrap">{{ skill.icon }}</div>
+            <h3 class="skill-name">{{ skill.name }}</h3>
+          </div>
+          <span class="skill-pct">{{ skill.proficiency }}%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: {{ skill.proficiency }}%"></div>
+        </div>
+        <span class="skill-tag">{{ skill.tag }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects-section">
+    <div class="container">
+        <h2>Projects</h2>
+
+        <div class="project-cards">
+            <div class="project-card">
+                <!-- Optional: add a decorative background shape or image -->
+                <div class="project-image-wrapper">
+                    <!-- You can replace with real project screenshot -->
+                    <img src="{% static 'images\portfolio.JPG' %}" alt="Portfolio preview" class="project-img">
+                    <div class="overlay-circle"></div>
+                </div>
+
+                <div class="project-content">
+                    <h3>PORTFOLIO</h3>
+                    <p>A portfolio website is a personal online space that showcases your skills, projects, and achievements.</p>
+                    <p class="tools"><strong>Tools:</strong> HTML, CSS, DJANGO, PYTHON</p>
+                    <a href="#" class="project-btn">GitHub Link →</a>
+                </div>
+            </div>
+
+            <!-- Add more .project-card items here when you have more projects -->
+        </div>
+    </div>
+</section>
+
+<section id="education" class="education-section">
+    <div class="container">
+        <h2>Education</h2>
+
+        <div class="education-card">
+            <!-- Decorative background shapes -->
+            <div class="decor-circle decor-circle-1"></div>
+            <div class="decor-circle decor-circle-2"></div>
+
+            <div class="education-content">
+                <div class="education-icon">🎓</div>
+                
+                <div class="details">
+                    <p class="label"><strong>School:</strong></p>
+                    <p class="value">Negros Oriental State University</p>
+
+                    <p class="label"><strong>Program:</strong></p>
+                    <p class="value">Bachelor of Science in Information Technology</p>
+
+                    <p class="label"><strong>Year:</strong></p>
+                    <p class="value">2023 – Present</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact-section">
+    <div class="container">
+        <h2>Let's Get In Touch</h2>
+
+        <div class="contact-wrapper">
+            <!-- Left: Contact Info -->
+            <div class="contact-info">
+                <div class="info-card">
+                    <div class="decor-circle decor-circle-1"></div>
+                    <div class="decor-circle decor-circle-2"></div>
+
+                    <div class="icon-wrapper">
+                        <span class="contact-icon">✉️</span>
+                    </div>
+
+                    <h3>Contact me!</h3>
+                    <p>Bayawan City, Central Visayas, PH</p>
+                    <p><strong>Email:</strong> <a href="mailto:florenbolhano@gmail.com">florenbolhano@gmail.com</a></p>
+                    <p><strong>Facebook:</strong> <a href="#">Floren Rose Bolhano</a></p>
+
+                    <div class="hours">
+                        <p><strong>📅 Sunday – Friday</strong></p>
+                        <p>08:00 AM – 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Form - FIXED VERSION -->
+            <div class="contact-form">
+                <form method="POST" action="{% url 'submit_contact' %}">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <input type="email" name="email" placeholder="Email" required>
+                        <input type="text" name="subject" placeholder="Subject" required>
+                    </div>
+
+                    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+
+                    <button type="submit">Send Message</button>
+                </form>
+
+                <!-- Display messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+<footer>
+    <p>© 2026 Floren Rose C. Bolhano. All Right Reserved.</p>
+</footer>
+
+</body>
+</html>
